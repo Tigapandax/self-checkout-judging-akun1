@@ -16,6 +16,7 @@ function problems(s: string): string[] {
   if (/[\r\n]/.test(s)) found.push("not a single line");
   if (/[\u0000-\u001f\u007f]/.test(s)) found.push("control characters present");
   if (/\s{2}/.test(s)) found.push("a double space slipped in");
+  if (/https?:\/\//.test(s)) found.push("links do not belong in a till remark");
   if (!/[.!?]$/.test(s)) found.push("no closing punctuation");
   return found;
 }
